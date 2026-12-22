@@ -87,7 +87,7 @@ Every course topic maps to a real section of the landing page. The README lists 
 - Semantic HTML (`header`, `nav`, `main`, `section`, `article`, `footer`), single `h1`, proper heading order, `alt` text on every image, `loading="lazy"` below the fold, visible focus rings, skip-friendly contrast in both dark and light mode.
 - Extract repeated button/card patterns into `@layer components` with `@apply` (e.g. `.btn-primary`, `.btn-ghost`, `.game-card`, `.badge-promo`) to show clean architecture matching the course.
 - Store game artwork locally in `src/assets/` (SVG, same files as `gerse-react`). Include proper `<title>`, `<meta name="description">`, favicon, and Open Graph tags.
-- Store links use `data-store-path`. Set `STORE_URL` in `src/main.js` to the live `Gerse-React` address.
+- Store links point to the live `Gerse-React` site (https://gameverse-react-alpha.vercel.app/). If that address changes, replace it in `src/index.html`.
 - **UI copy in English**, consistent with the other two repos.
 
 ## Git
@@ -106,9 +106,9 @@ Every course topic maps to a real section of the landing page. The README lists 
 - [x] Responsive and contrast check at `375 / 768 / 1280 / 1440 px`
 - [x] Hover lift, focus outlines and transitions that respect `prefers-reduced-motion`
 - [x] Screenshots (dark, light, mobile) in `docs/`
+- [x] Store links open the live Gerse-React site
 
 **Open**
-- [ ] Set `STORE_URL` to the live Gerse-React address
 - [ ] Deploy to Netlify, put the live link in the README, add `og:url` and `og:image`
 
 ## Deploy (Netlify — easiest)

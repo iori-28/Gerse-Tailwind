@@ -1,6 +1,6 @@
 # GameVerse landing page
 
-Marketing page for **GameVerse**, a family-friendly game store built as a demo. Plain HTML, Tailwind CSS v4 and 54 lines of vanilla JavaScript. No framework, no bundler.
+Marketing page for **GameVerse**, a family-friendly game store built as a demo. Plain HTML, Tailwind CSS v4 and 44 lines of vanilla JavaScript. No framework, no bundler.
 
 **Live link:** pending deployment
 
@@ -11,7 +11,7 @@ Marketing page for **GameVerse**, a family-friendly game store built as a demo. 
 GameVerse has three parts:
 
 - **Gerse-Tailwind** (this repo): landing page
-- [Gerse-React](https://github.com/iori-28/Gerse-React): the store
+- [Gerse-React](https://github.com/iori-28/Gerse-React): the store, live at https://gameverse-react-alpha.vercel.app/
 - [Gerse-Laravel](https://github.com/iori-28/Gerse-Laravel): admin dashboard and JSON API
 
 The games are fictional, the reviews are samples (the page says so), and the newsletter form sends nothing.
@@ -25,14 +25,6 @@ npm run build   # minified src/output.css, run before each commit
 ```
 
 Open `src/index.html` with VS Code Live Server. `src/output.css` is committed on purpose: the static host serves it as it is.
-
-## Connect the store
-
-Every store link has a `data-store-path`, such as `/games/turbo-snail-rally`. Until the store is deployed, the links open the Gerse-React repository. Once it is live, set one line at the top of `src/main.js`:
-
-```js
-const STORE_URL = 'https://your-store-address'
-```
 
 ## Course topics on the page
 

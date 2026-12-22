@@ -1,13 +1,3 @@
-// Set this to the deployed Gerse-React URL (e.g. 'https://example.com') and every store link follows.
-// While it is empty, the links keep their href: the public Gerse-React repository.
-const STORE_URL = ''
-
-if (STORE_URL) {
-  document.querySelectorAll('[data-store-path]').forEach((link) => {
-    link.href = new URL(link.dataset.storePath, STORE_URL)
-  })
-}
-
 // Theme: the inline script in <head> sets the first theme, this only handles the toggle.
 const root = document.documentElement
 const themeToggle = document.querySelector('#theme-toggle')
