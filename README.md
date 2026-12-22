@@ -2,7 +2,7 @@
 
 Marketing page for **GameVerse**, a family-friendly game store built as a demo. Plain HTML, Tailwind CSS v4 and 44 lines of vanilla JavaScript. No framework, no bundler.
 
-**Live link:** pending deployment
+**Live link:** https://gameverse-tailwind.netlify.app/
 
 | Dark | Light | Mobile |
 | --- | --- | --- |
@@ -70,4 +70,4 @@ From the [Tutorial Tailwind CSS](https://www.youtube.com/playlist?list=PLIan8aHx
 
 1. Add new site, then import `iori-28/Gerse-Tailwind`.
 2. Leave the build command empty and set the publish directory to `src`.
-3. After the first deploy, add `og:url` and `og:image` to `src/index.html`: both need absolute URLs.
+3. New Netlify projects can start as private. Set **Project configuration > General > Visitor access > Project visibility** to Public.

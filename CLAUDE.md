@@ -4,7 +4,7 @@
 Internship test for **Funtasya World (PT Digital Leap Technologies)**, role **Web Developer** (full-time).
 - Applicant: **Rio Rasyha Syadzily**
 - Course material: **"TailwindCSS, dasar dan implementasi UI"** (Wahidev Academy, 13 videos)
-- Repo: `iori-28/Gerse-Tailwind`, hosted on Netlify once deployed
+- Repo: `iori-28/Gerse-Tailwind`, live at https://gameverse-tailwind.netlify.app/
 
 All three repos form one cohesive product, **GameVerse**:
 
@@ -107,9 +107,7 @@ Every course topic maps to a real section of the landing page. The README lists 
 - [x] Hover lift, focus outlines and transitions that respect `prefers-reduced-motion`
 - [x] Screenshots (dark, light, mobile) in `docs/`
 - [x] Store links open the live Gerse-React site
-
-**Open**
-- [ ] Deploy to Netlify, put the live link in the README, add `og:url` and `og:image`
+- [x] Deploy to Netlify, live link in the README, `og:url` and `og:image`
 
 ## Deploy (Netlify — easiest)
 1. Netlify → Add new site → Import `iori-28/Gerse-Tailwind`.
