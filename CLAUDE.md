@@ -3,27 +3,21 @@
 ## What this is
 Internship test for **Funtasya World (PT Digital Leap Technologies)**, role **Web Developer** (full-time).
 - Applicant: **Rio Rasyha Syadzily**
-- Portal: `academy.funtasyaworld.com/status` (Step 3: Tes Kemampuan)
-- Deadline: **Thu 24 Dec 2026, 19.04 WIB** (target submit: **15.00 WIB**)
 - Course material: **"TailwindCSS, dasar dan implementasi UI"** (Wahidev Academy, 13 videos)
-- Submission: **public GitHub repo** (`iori-28/Gerse-Tailwind`) + optional live Netlify URL (highly recommended for visual impact). Form can only be sent **once**, all links must be public without permission prompts.
+- Repo: `iori-28/Gerse-Tailwind`, hosted on Netlify once deployed
 
 All three repos form one cohesive product, **GameVerse**:
 
-| Repo                           | Role                                 | Submission                       |
+| Repo                           | Role                                 | Where                            |
 | ------------------------------ | ------------------------------------ | -------------------------------- |
 | Gerse-Laravel                  | Admin back office (CRUD) + JSON API  | Public GitHub repo               |
-| Gerse-React                    | Customer storefront (live on Vercel) | Live Vercel URL + repo           |
+| Gerse-React                    | Customer storefront (Vercel)         | Live Vercel URL + repo           |
 | **Gerse-Tailwind (this repo)** | Marketing landing page               | Public GitHub repo + Netlify URL |
 
-This repo is where **visual polish and responsive craftsmanship** shine most. Reviewers check both coverage of the 13 course topics and overall execution ("semakin bagus karya, semakin besar peluang diterima").
-
-## How to help Rio (ship mode + interview-ready)
-- The deadline is tight: **write clean, cohesive HTML/CSS/JS directly** instead of pausing line by line, so the landing page ships polished and early.
-- After each section, give a short recap (3–5 lines): **which Tailwind classes/course topics were used and why**, so Rio can confidently explain them in Step 4 (**Wawancara**).
-- Videos use **Tailwind v3**; this repo uses **Tailwind v4**. Translate via the table below instead of downgrading. (Fallback: if blocked on a v4 quirk for 20+ minutes, note it cleanly.)
+## Working rules
+- Videos use **Tailwind v3**; this repo uses **Tailwind v4**. Translate via the table below instead of downgrading.
 - Commands are for **Windows PowerShell/cmd** in `C:\laragon\www\gerse\gerse-tailwind`.
-- Quality bar: no AI slop (no gaudy neon gradients, no emojis for icons, no lorem ipsum), inline SVG icons (Lucide/Heroicons style), family-friendly copy, crisp typography & spacing rhythm, responsive at `375 / 768 / 1280 / 1440 px`.
+- Quality bar: no neon gradients, no emojis for icons, no lorem ipsum, inline SVG icons (Lucide/Heroicons style), family-friendly copy, crisp typography & spacing rhythm, responsive at `375 / 768 / 1280 / 1440 px`.
 
 ## Stack (verified)
 - Plain HTML + **Tailwind CSS v4.3** via `@tailwindcss/cli` (no bundler, no config file)
@@ -46,7 +40,7 @@ npm run build   # minified src/output.css (MUST run before final commit/deploy)
 | `theme.extend.colors`                                        | `@theme { --color-primary: #06b6d4; }` → `bg-primary`                                  |
 | `theme.extend.fontFamily` + Google Fonts                     | `<link>` in `<head>` + `@theme { --font-display: ...; }`                               |
 | `darkMode: 'class'`                                          | `@custom-variant dark (&:where(.dark, .dark *));`                                      |
-| `@layer components { .btn { @apply … } }`                    | works the same way                                                                     |
+| `@layer components { .btn { @apply … } }`                    | works for utilities; one component class cannot `@apply` another, so group selectors   |
 | `shadow-sm` / `shadow`                                       | `shadow-xs` / `shadow-sm`                                                              |
 | `rounded-sm` / `rounded`                                     | `rounded-xs` / `rounded-sm`                                                            |
 | `blur-sm` / `blur`                                           | `blur-xs` / `blur-sm`                                                                  |
@@ -76,7 +70,7 @@ Dark-first gaming aesthetic matching `gerse-react`, paired with a crisp **Light 
 *(Load `Oxanium` and `Poppins` via Google Fonts in `<head>`. Default to `<html class="dark">` or respect saved `localStorage` preference + OS preference.)*
 
 ## Page Sections & Course Topic Coverage
-Every Wahidev Academy topic maps naturally into a real section of the landing page (no awkward test/sandbox boxes):
+Every course topic maps to a real section of the landing page. The README lists the 13 videos and where each one is used.
 
 1. **Sticky Top Navbar (`header` / `nav`)**: brand logo + **GameVerse**, links (`Games`, `Features`, `Reviews`, `FAQ`), Dark/Light toggle, `Open Store` CTA, responsive mobile hamburger drawer → *covers: navbar, topnav, custom fonts, custom colors, flex, positioning, borders, responsive breakpoints*.
 2. **Hero Section**: bold display `h1` with tight typographic hierarchy, crisp subtext, dual CTAs (`Explore Store` linking to live **Gerse-React Vercel URL**, secondary `Browse Promotions` anchor), subtle patterned/textured background (no rainbow gradients), showcase framed game card visual → *covers: typography, backgrounds, sizing, shadows, rounded corners, CTA buttons*.
@@ -92,8 +86,8 @@ Every Wahidev Academy topic maps naturally into a real section of the landing pa
 - Mobile-first: base styles for `375px`, then `sm:`, `md:`, `lg:`, `xl:`.
 - Semantic HTML (`header`, `nav`, `main`, `section`, `article`, `footer`), single `h1`, proper heading order, `alt` text on every image, `loading="lazy"` below the fold, visible focus rings, skip-friendly contrast in both dark and light mode.
 - Extract repeated button/card patterns into `@layer components` with `@apply` (e.g. `.btn-primary`, `.btn-ghost`, `.game-card`, `.badge-promo`) to show clean architecture matching the course.
-- Store game artwork locally in `src/assets/` (optimized `.webp`/`.jpg`, never hotlink-blocked URLs). Include proper `<title>`, `<meta name="description">`, favicon, and Open Graph tags.
-- Replace any `YOUR_VERCEL_URL` placeholder with the real live `Gerse-React` link before final build & submission.
+- Store game artwork locally in `src/assets/` (SVG, same files as `gerse-react`). Include proper `<title>`, `<meta name="description">`, favicon, and Open Graph tags.
+- Store links use `data-store-path`. Set `STORE_URL` in `src/main.js` to the live `Gerse-React` address.
 - **UI copy in English**, consistent with the other two repos.
 
 ## Git
@@ -105,17 +99,17 @@ Every Wahidev Academy topic maps naturally into a real section of the landing pa
 **Done**
 - [x] Tailwind v4 CLI setup, test page working, repo pushed
 
-**Core (cover all 13 course topics inside a cohesive landing page)**
-- [ ] `src/input.css`: Google Fonts setup, `@theme` tokens, `@custom-variant dark`, `@layer components`
-- [ ] Local game artwork assets in `src/assets/` + SVG favicon
-- [ ] Full responsive `src/index.html` (all 9 sections above) + minimal `src/main.js`
-- [ ] Dark / Light mode toggle persisted in `localStorage`
-- [ ] Link hero, featured cards, and footer directly to live `Gerse-React` Vercel URL
-- [ ] Responsive + contrast QA at `375 / 768 / 1280 / 1440 px`
+- [x] `src/input.css`: fonts, `@theme` tokens, `@custom-variant dark`, `@layer components`
+- [x] Local artwork in `src/assets/` and the SVG favicon
+- [x] Responsive `src/index.html` (all 9 sections) and `src/main.js`
+- [x] Dark and light mode saved in `localStorage`
+- [x] Responsive and contrast check at `375 / 768 / 1280 / 1440 px`
+- [x] Hover lift, focus outlines and transitions that respect `prefers-reduced-motion`
+- [x] Screenshots (dark, light, mobile) in `docs/`
 
-**Polish**
-- [ ] Smooth `hover:-translate-y-1`, focus-visible outlines, subtle transitions (respecting `prefers-reduced-motion`)
-- [ ] Screenshots (desktop dark, desktop light, mobile) in `docs/*.png`
+**Open**
+- [ ] Set `STORE_URL` to the live Gerse-React address
+- [ ] Deploy to Netlify, put the live link in the README, add `og:url` and `og:image`
 
 ## Deploy (Netlify — easiest)
 1. Netlify → Add new site → Import `iori-28/Gerse-Tailwind`.
@@ -123,8 +117,7 @@ Every Wahidev Academy topic maps naturally into a real section of the landing pa
 3. Commit a fresh minified `npm run build` first so `src/output.css` is up to date.
 4. *(Alternative — GitHub Pages: move static files to `docs/`, update CLI paths in `package.json`, enable Pages from `main` / `docs`.)*
 
-## Before submitting
-- `npm run build` ran cleanly and minified `src/output.css` is committed.
-- Zero broken images, zero console errors, zero placeholder links (`YOUR_VERCEL_URL` replaced).
-- Tested on mobile and in incognito (repo is **public**, live URL opens with no login).
-- README includes: live Netlify link at the top, screenshots (dark, light, mobile), wahidev topic-to-section mapping, "Modernized from the course" (Tailwind v4 CSS-first `@theme`), "Beyond the tutorial" list, local run instructions.
+## Release checks
+- `npm run build` ran cleanly and the minified `src/output.css` is committed.
+- No broken images, console errors or placeholder links.
+- The live URL opens in incognito and on a phone.
