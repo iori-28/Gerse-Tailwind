@@ -36,23 +36,23 @@ const STORE_URL = 'https://your-store-address'
 
 ## Course topics on the page
 
-From "TailwindCSS, dasar dan implementasi UI" (Wahidev Academy).
+From the [Tutorial Tailwind CSS](https://www.youtube.com/playlist?list=PLIan8aHxsPj3zancAGiQ9xFMRv8JNs86n) playlist by Wahidev Academy.
 
-| # | Topic | Where it is used |
+| # | Video | Where it is used |
 | --- | --- | --- |
-| 1 | Setup and build | `package.json` scripts, `src/input.css` |
-| 2 | Custom colors and fonts | `@theme` in `src/input.css`, used everywhere |
-| 3 | Typography | Hero headline, large review quote |
-| 4 | Spacing and sizing | Section rhythm, hero boxes |
-| 5 | Backgrounds | Hero pegboard, newsletter band |
-| 6 | Borders, radius, dividers | Feature panels, FAQ |
-| 7 | Shadows | Game cards, hero boxes |
-| 8 | Flexbox and positioning | Sticky navbar, shelf labels |
-| 9 | Grid and cards | Featured games, Why GameVerse |
-| 10 | Responsive breakpoints | Mobile menu, shelf (3 to 6 boxes), all grids |
-| 11 | States and transitions | Card lift, focus rings, `group-open` in the FAQ |
-| 12 | Forms | Newsletter |
-| 13 | Dark mode and `@layer components` | Theme toggle, `.btn-primary`, `.btn-ghost`, `.game-card`, `.badge-promo` |
+| 1 | Introduction to Tailwind CSS | Utility classes on the whole page |
+| 2 | Installing Tailwind CSS | `@tailwindcss/cli`, the scripts in `package.json`, `src/input.css` |
+| 3 | Navbar: custom fonts | Oxanium and Poppins, set as `--font-display` and `--font-sans` in `@theme` |
+| 4 | Navbar: changing and adding colors | `--color-canvas`, `--color-primary`, `--color-promo` and others in `@theme` |
+| 5 | Navbar: typography, border and background | Logo, menu links and header border |
+| 6 | Top nav: sizing, spacing and flexbox | Header row, 44px buttons |
+| 7 | Top nav: responsive design | Phone menu, full navigation from `md:` up |
+| 8 | Hero: grid | Hero headline and text on a 12-column grid |
+| 9 | Categories: grid | "Why GameVerse" panels, store highlights |
+| 10 | Top product list | Featured games cards |
+| 11 | Subscribe form: input form | Newsletter form |
+| 12 | FAQ: accordion | FAQ with `<details>` and `group-open` |
+| 13 | Footer | Footer link columns |
 
 ## Modernized from the course (v3 to v4)
 
@@ -68,6 +68,7 @@ From "TailwindCSS, dasar dan implementasi UI" (Wahidev Academy).
 ## Beyond the tutorial
 
 - The theme is set before the first paint: saved choice first, then the OS setting.
+- Dark and light mode, plus shared classes such as `.btn-primary` and `.game-card` in `@layer components`.
 - Star ratings are one element with a CSS mask, so 4.6 fills 4.6 stars.
 - The menu, theme toggle, FAQ and form all work with a keyboard, and a skip link comes first.
 - Text contrast is at least 4.5:1 in both themes. That is why the cyan buttons and coral badges use dark text.
