@@ -1,14 +1,14 @@
 {
   "name": "gerse-tailwind",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "GameVerse landing page: plain HTML and Tailwind CSS v4",
+  "main": "src/main.js",
   "scripts": {
     "dev": "npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch",
     "build": "npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --minify"
   },
   "keywords": [],
-  "author": "",
+  "author": "Rio Rasyha Syadzily",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
