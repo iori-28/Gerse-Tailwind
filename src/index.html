@@ -1,15 +1,456 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scheme-light motion-safe:scroll-smooth dark:scheme-dark">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameVerse: a game shelf for the whole family</title>
+  <meta name="description" content="20 family-friendly games with a clear age rating and a full rupiah price on every one. Browse the shelf, then open the GameVerse store.">
+  <!-- og:url and og:image need absolute URLs: add them after the first deployment. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GameVerse">
+  <meta property="og:title" content="GameVerse: a game shelf for the whole family">
+  <meta property="og:description" content="20 family-friendly games with a clear age rating and a full rupiah price on every one.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <!-- Runs before first paint: saved choice first, then the OS setting. -->
+  <script>
+    try { var saved = localStorage.getItem('gameverse-theme') } catch { /* storage blocked */ }
+    document.documentElement.classList.toggle('dark', saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches)
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="./output.css" rel="stylesheet">
-  <title>Gerse</title>
+  <script src="./main.js" defer></script>
 </head>
 
-<body>
-  <h1 class="text-3xl font-bold text-red-500 p-8">Tailwind works!</h1>
+<body class="bg-slate-50 font-sans text-ink antialiased dark:bg-canvas dark:text-slate-100">
+  <a href="#main" class="btn-primary fixed top-2 left-4 z-50 -translate-y-20 focus:translate-y-0">Skip to content</a>
+
+  <!-- 1. Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white dark:border-raised dark:bg-surface">
+    <div class="wrap flex h-16 items-center gap-2">
+      <a href="#top" class="mr-auto flex items-center gap-2.5 font-display text-xl font-bold tracking-tight dark:text-white">
+        <img src="./favicon.svg" alt="" width="32" height="32">
+        GameVerse
+      </a>
+
+      <!-- Before the menu in the DOM, so Tab moves from the button into the open menu. -->
+      <button id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu" class="order-last grid size-11 cursor-pointer place-items-center rounded-lg hover:bg-slate-100 md:hidden dark:hover:bg-raised">
+        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <nav id="menu" aria-label="Main" class="absolute inset-x-0 top-full hidden border-b border-slate-200 bg-white p-4 shadow-lg md:static md:flex md:border-0 md:bg-transparent md:p-0 md:shadow-none dark:border-raised dark:bg-surface md:dark:bg-transparent">
+        <a href="#games" class="nav-link">Games</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="https://github.com/iori-28/Gerse-React" data-store-path="/" class="btn-primary mt-3 w-full sm:hidden">Open store</a>
+      </nav>
+
+      <button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true" class="grid size-11 cursor-pointer place-items-center rounded-lg text-slate-700 transition-colors hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-raised">
+        <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+        <svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+
+      <a href="https://github.com/iori-28/Gerse-React" data-store-path="/" class="btn-primary hidden sm:inline-flex">Open store</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" class="outline-hidden">
+    <!-- 2. Hero: the games stand on a shop shelf -->
+    <section id="top" class="pegboard overflow-hidden bg-cyan-50 [--peg:var(--color-cyan-200)] dark:bg-canvas dark:[--peg:var(--color-raised)]">
+      <div class="wrap grid gap-6 pt-10 pb-10 sm:pt-14 lg:grid-cols-12 lg:items-end lg:pt-16 lg:pb-12">
+        <h1 class="text-[2.6rem] leading-[1.02] font-extrabold tracking-tight sm:text-6xl lg:col-span-7 xl:text-7xl dark:text-white">A game shelf the whole family can reach</h1>
+        <div class="lg:col-span-5 lg:pb-1">
+          <p class="body-text max-w-prose text-lg">GameVerse is a small store with 20 family-friendly games. Every one shows its age rating and its full rupiah price up front, so choosing stays easy.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="https://github.com/iori-28/Gerse-React" data-store-path="/" class="btn-primary">Explore store</a>
+            <a href="#games" class="btn-ghost">Browse promotions</a>
+          </div>
+        </div>
+      </div>
+
+      <ul class="wrap flex items-end justify-center gap-3 sm:gap-4 lg:justify-between lg:gap-5">
+        <li class="relative hidden w-42 md:block">
+          <a href="https://github.com/iori-28/Gerse-React" data-store-path="/games/turbo-snail-rally" class="game-box h-48 border-lime-400 bg-lime-400 motion-safe:animate-shelve" style="animation-delay: 0ms">
+            <img src="./assets/turbo-snail-rally.svg" alt="" width="800" height="450" class="min-h-0 w-full grow object-cover object-[58%]">
+            <span class="box-age">3+</span>
+            <span class="box-title">Turbo Snail Rally</span>
+          </a>
+          <p class="shelf-label">Rp 14.700</p>
+        </li>
+        <li class="relative w-[29%] sm:w-34">
+          <a href="https://github.com/iori-28/Gerse-React" data-store-path="/games/the-lighthouse-puzzle" class="game-box h-48 border-amber-400 bg-amber-400 sm:h-64 motion-safe:animate-shelve" style="animation-delay: 80ms">
+            <img src="./assets/the-lighthouse-puzzle.svg" alt="" width="800" height="450" class="min-h-0 w-full grow object-cover object-[22%]">
+            <span class="box-age">7+</span>
+            <span class="box-title">The Lighthouse Puzzle</span>
+          </a>
+          <p class="shelf-label">Rp 59.400</p>
+        </li>
+        <li class="relative w-[38%] sm:w-72 xl:w-88">
+          <a href="https://github.com/iori-28/Gerse-React" data-store-path="/games/cloud-kingdom-quest" class="game-box h-56 border-primary bg-primary sm:h-60 xl:h-72 motion-safe:animate-shelve" style="animation-delay: 160ms">
+            <img src="./assets/cloud-kingdom-quest.svg" alt="" width="800" height="450" class="min-h-0 w-full grow object-cover object-[72%] sm:object-center">
+            <span class="box-age">7+</span>
+            <span class="box-title">Cloud Kingdom Quest</span>
+          </a>
+          <p class="shelf-label">Rp 139.300</p>
+        </li>
+        <li class="relative hidden w-38 xl:block">
+          <a href="https://github.com/iori-28/Gerse-React" data-store-path="/games/sky-garden-builders" class="game-box h-56 border-emerald-400 bg-emerald-400 motion-safe:animate-shelve" style="animation-delay: 240ms">
+            <img src="./assets/sky-garden-builders.svg" alt="" width="800" height="450" class="min-h-0 w-full grow object-cover object-[24%]">
+            <span class="box-age">3+</span>
+            <span class="box-title">Sky Garden Builders</span>
+          </a>
+          <p class="shelf-label">Rp 79.200</p>
+        </li>
+        <li class="relative hidden w-40 lg:block">
+          <a href="https://github.com/iori-28/Gerse-React" data-store-path="/games/galaxy-go-karts" class="game-box h-60 border-violet-400 bg-violet-400 motion-safe:animate-shelve" style="animation-delay: 320ms">
+            <img src="./assets/galaxy-go-karts.svg" alt="" width="800" height="450" class="min-h-0 w-full grow object-cover object-[60%]">
+            <span class="box-age">7+</span>
+            <span class="box-title">Galaxy Go-Karts</span>
+          </a>
+          <p class="shelf-label">Rp 74.500</p>
+        </li>
+        <li class="relative w-[29%] sm:w-36">
+          <a href="https://github.com/iori-28/Gerse-React" data-store-path="/games/pocket-planet-explorer" class="game-box h-48 border-orange-400 bg-orange-400 sm:h-52 motion-safe:animate-shelve" style="animation-delay: 400ms">
+            <img src="./assets/pocket-planet-explorer.svg" alt="" width="800" height="450" class="min-h-0 w-full grow object-cover object-center">
+            <span class="box-age">7+</span>
+            <span class="box-title">Pocket Planet Explorer</span>
+          </a>
+          <p class="shelf-label">Free</p>
+        </li>
+      </ul>
+      <div class="h-14 border-t-4 border-cyan-600 bg-slate-200 shadow-[0_-12px_24px_-12px_rgb(13_29_45/0.25)] dark:border-primary dark:bg-raised"></div>
+    </section>
+
+    <!-- 3. Store highlights -->
+    <section aria-labelledby="highlights-title" class="border-b border-slate-200 bg-white dark:border-raised dark:bg-surface">
+      <h2 id="highlights-title" class="sr-only">Store highlights</h2>
+      <ul class="wrap grid grid-cols-2 gap-x-6 gap-y-7 py-8 md:grid-cols-4 lg:py-10">
+        <li><strong class="block font-display text-base font-bold sm:text-2xl dark:text-white">20 curated titles</strong><span class="body-text text-sm">Across eight genres</span></li>
+        <li><strong class="block font-display text-base font-bold sm:text-2xl dark:text-white">Family-safe ratings</strong><span class="body-text text-sm">From 3+ to 12+, on every game</span></li>
+        <li><strong class="block font-display text-base font-bold sm:text-2xl dark:text-white">Instant web access</strong><span class="body-text text-sm">The store opens in your browser</span></li>
+        <li><strong class="block font-display text-base font-bold sm:text-2xl dark:text-white">Up to 70% promo</strong><span class="body-text text-sm">Biggest cut: Turbo Snail Rally</span></li>
+      </ul>
+    </section>
+
+    <!-- 4. Featured games -->
+    <section id="games" class="py-16 lg:py-20">
+      <div class="wrap">
+        <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+          <div class="max-w-xl">
+            <h2 class="section-title">Five on promotion, one free</h2>
+            <p class="body-text mt-3">The six games from the shelf, with everything you need to pick one: genre, age, rating and price in rupiah.</p>
+          </div>
+          <a href="https://github.com/iori-28/Gerse-React" data-store-path="/categories" class="btn-ghost">View all in store
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          <article class="game-card">
+            <img src="./assets/cloud-kingdom-quest.svg" alt="A green dragon smiling at a pink castle above the clouds" width="800" height="450" loading="lazy" class="aspect-video w-full object-cover">
+            <div class="flex grow flex-col p-4">
+              <div class="flex items-center gap-1.5">
+                <span class="pill">RPG</span>
+                <span class="pill">7+</span>
+                <span class="ml-auto flex items-center gap-1.5 text-sm font-medium"><span class="stars" style="--rating: 4.6" aria-hidden="true"></span><span class="sr-only">Rated </span>4.6<span class="sr-only"> out of 5</span></span>
+              </div>
+              <h3 class="mt-3 text-lg leading-snug font-bold uppercase dark:text-white"><a href="https://github.com/iori-28/Gerse-React" data-store-path="/games/cloud-kingdom-quest" class="after:absolute after:inset-0">Cloud Kingdom Quest</a></h3>
+              <p class="mt-auto flex items-center gap-2 pt-3">
+                <span class="badge-promo"><span class="sr-only">Discount </span>-30%</span>
+                <s class="body-text text-sm"><span class="sr-only">Original price </span>Rp 199.000</s>
+                <span class="ml-auto font-display text-lg font-bold dark:text-white">Rp 139.300</span>
+              </p>
+            </div>
+          </article>
+          <article class="game-card">
+            <img src="./assets/the-lighthouse-puzzle.svg" alt="A striped lighthouse sending its beam across mirrors to a small house at night" width="800" height="450" loading="lazy" class="aspect-video w-full object-cover">
+            <div class="flex grow flex-col p-4">
+              <div class="flex items-center gap-1.5">
+                <span class="pill">Puzzle</span>
+                <span class="pill">7+</span>
+                <span class="ml-auto flex items-center gap-1.5 text-sm font-medium"><span class="stars" style="--rating: 4.7" aria-hidden="true"></span><span class="sr-only">Rated </span>4.7<span class="sr-only"> out of 5</span></span>
+              </div>
+              <h3 class="mt-3 text-lg leading-snug font-bold uppercase dark:text-white"><a href="https://github.com/iori-28/Gerse-React" data-store-path="/games/the-lighthouse-puzzle" class="after:absolute after:inset-0">The Lighthouse Puzzle</a></h3>
+              <p class="mt-auto flex items-center gap-2 pt-3">
+                <span class="badge-promo"><span class="sr-only">Discount </span>-40%</span>
+                <s class="body-text text-sm"><span class="sr-only">Original price </span>Rp 99.000</s>
+                <span class="ml-auto font-display text-lg font-bold dark:text-white">Rp 59.400</span>
+              </p>
+            </div>
+          </article>
+          <article class="game-card">
+            <img src="./assets/galaxy-go-karts.svg" alt="An astronaut racing a red go-kart on a space track past a ringed planet" width="800" height="450" loading="lazy" class="aspect-video w-full object-cover">
+            <div class="flex grow flex-col p-4">
+              <div class="flex items-center gap-1.5">
+                <span class="pill">Racing</span>
+                <span class="pill">7+</span>
+                <span class="ml-auto flex items-center gap-1.5 text-sm font-medium"><span class="stars" style="--rating: 4.4" aria-hidden="true"></span><span class="sr-only">Rated </span>4.4<span class="sr-only"> out of 5</span></span>
+              </div>
+              <h3 class="mt-3 text-lg leading-snug font-bold uppercase dark:text-white"><a href="https://github.com/iori-28/Gerse-React" data-store-path="/games/galaxy-go-karts" class="after:absolute after:inset-0">Galaxy Go-Karts</a></h3>
+              <p class="mt-auto flex items-center gap-2 pt-3">
+                <span class="badge-promo"><span class="sr-only">Discount </span>-50%</span>
+                <s class="body-text text-sm"><span class="sr-only">Original price </span>Rp 149.000</s>
+                <span class="ml-auto font-display text-lg font-bold dark:text-white">Rp 74.500</span>
+              </p>
+            </div>
+          </article>
+          <article class="game-card">
+            <img src="./assets/turbo-snail-rally.svg" alt="A snail with a red spiral shell and a rocket racing on a garden track" width="800" height="450" loading="lazy" class="aspect-video w-full object-cover">
+            <div class="flex grow flex-col p-4">
+              <div class="flex items-center gap-1.5">
+                <span class="pill">Racing</span>
+                <span class="pill">3+</span>
+                <span class="ml-auto flex items-center gap-1.5 text-sm font-medium"><span class="stars" style="--rating: 4.1" aria-hidden="true"></span><span class="sr-only">Rated </span>4.1<span class="sr-only"> out of 5</span></span>
+              </div>
+              <h3 class="mt-3 text-lg leading-snug font-bold uppercase dark:text-white"><a href="https://github.com/iori-28/Gerse-React" data-store-path="/games/turbo-snail-rally" class="after:absolute after:inset-0">Turbo Snail Rally</a></h3>
+              <p class="mt-auto flex items-center gap-2 pt-3">
+                <span class="badge-promo"><span class="sr-only">Discount </span>-70%</span>
+                <s class="body-text text-sm"><span class="sr-only">Original price </span>Rp 49.000</s>
+                <span class="ml-auto font-display text-lg font-bold dark:text-white">Rp 14.700</span>
+              </p>
+            </div>
+          </article>
+          <article class="game-card">
+            <img src="./assets/sky-garden-builders.svg" alt="Two floating islands with flowers and a cottage, joined by a rope bridge" width="800" height="450" loading="lazy" class="aspect-video w-full object-cover">
+            <div class="flex grow flex-col p-4">
+              <div class="flex items-center gap-1.5">
+                <span class="pill">Strategy</span>
+                <span class="pill">3+</span>
+                <span class="ml-auto flex items-center gap-1.5 text-sm font-medium"><span class="stars" style="--rating: 4.6" aria-hidden="true"></span><span class="sr-only">Rated </span>4.6<span class="sr-only"> out of 5</span></span>
+              </div>
+              <h3 class="mt-3 text-lg leading-snug font-bold uppercase dark:text-white"><a href="https://github.com/iori-28/Gerse-React" data-store-path="/games/sky-garden-builders" class="after:absolute after:inset-0">Sky Garden Builders</a></h3>
+              <p class="mt-auto flex items-center gap-2 pt-3">
+                <span class="badge-promo"><span class="sr-only">Discount </span>-20%</span>
+                <s class="body-text text-sm"><span class="sr-only">Original price </span>Rp 99.000</s>
+                <span class="ml-auto font-display text-lg font-bold dark:text-white">Rp 79.200</span>
+              </p>
+            </div>
+          </article>
+          <article class="game-card">
+            <img src="./assets/pocket-planet-explorer.svg" alt="A rocket and a waving astronaut on an orange planet, circled by other planets" width="800" height="450" loading="lazy" class="aspect-video w-full object-cover">
+            <div class="flex grow flex-col p-4">
+              <div class="flex items-center gap-1.5">
+                <span class="pill">Education</span>
+                <span class="pill">7+</span>
+                <span class="ml-auto flex items-center gap-1.5 text-sm font-medium"><span class="stars" style="--rating: 4.5" aria-hidden="true"></span><span class="sr-only">Rated </span>4.5<span class="sr-only"> out of 5</span></span>
+              </div>
+              <h3 class="mt-3 text-lg leading-snug font-bold uppercase dark:text-white"><a href="https://github.com/iori-28/Gerse-React" data-store-path="/games/pocket-planet-explorer" class="after:absolute after:inset-0">Pocket Planet Explorer</a></h3>
+              <p class="mt-auto flex items-center gap-2 pt-3">
+                <span class="ml-auto font-display text-lg font-bold dark:text-white">Free</span>
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Why GameVerse -->
+    <section id="features" class="border-y border-slate-200 bg-slate-100 py-16 lg:py-20 dark:border-raised dark:bg-[#0a1724]">
+      <div class="wrap">
+        <h2 class="section-title max-w-2xl">Made for the person who says yes to the next game</h2>
+
+        <div class="mt-10 grid gap-5 lg:grid-cols-12 lg:gap-6">
+          <article class="panel flex flex-col justify-between gap-8 p-5 sm:p-8 lg:col-span-7">
+            <div class="flex gap-4">
+              <svg class="mt-0.5 size-7 shrink-0 text-cyan-700 dark:text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              <div>
+                <h3 class="text-xl font-bold dark:text-white">Curated and safe</h3>
+                <p class="body-text mt-2 max-w-prose">A short catalog, chosen for families. The age rating sits on every card, and the store can filter by it.</p>
+              </div>
+            </div>
+            <!-- Column widths follow the real number of games per age rating: 8, 10 and 2. -->
+            <dl class="grid grid-cols-[8fr_10fr_minmax(5rem,2fr)] gap-1.5 text-canvas">
+              <div class="rounded-l-lg bg-cyan-300 p-2.5"><dt class="font-display text-2xl font-bold">3+</dt><dd class="text-xs font-medium whitespace-nowrap sm:text-sm">8 games</dd></div>
+              <div class="bg-primary p-2.5"><dt class="font-display text-2xl font-bold">7+</dt><dd class="text-xs font-medium whitespace-nowrap sm:text-sm">10 games</dd></div>
+              <div class="rounded-r-lg bg-amber-400 p-2.5"><dt class="font-display text-2xl font-bold">12+</dt><dd class="text-xs font-medium whitespace-nowrap sm:text-sm">2 games</dd></div>
+            </dl>
+          </article>
+
+          <article class="panel p-5 sm:p-8 lg:col-span-5">
+            <div class="flex gap-4">
+              <svg class="mt-0.5 size-7 shrink-0 text-cyan-700 dark:text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+              <div>
+                <h3 class="text-xl font-bold dark:text-white">Fair rupiah pricing</h3>
+                <p class="body-text mt-2">The old price stays next to the new one, so a discount is easy to check.</p>
+              </div>
+            </div>
+            <dl class="mt-7 border-t border-dashed border-slate-300 pt-5 text-sm tabular-nums dark:border-slate-600">
+              <div class="flex justify-between"><dt>Cloud Kingdom Quest</dt><dd>Rp 199.000</dd></div>
+              <div class="mt-2 flex justify-between"><dt>Promo 30%</dt><dd>− Rp 59.700</dd></div>
+              <div class="mt-4 flex items-baseline justify-between font-display text-xl font-bold dark:text-white"><dt>You pay</dt><dd>Rp 139.300</dd></div>
+            </dl>
+          </article>
+
+          <article class="panel p-5 sm:p-8 lg:col-span-5">
+            <div class="flex gap-4">
+              <svg class="mt-0.5 size-7 shrink-0 text-cyan-700 dark:text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></svg>
+              <div>
+                <h3 class="text-xl font-bold dark:text-white">Instant library and bag</h3>
+                <p class="body-text mt-2">Save a game for later or put it in the bag. Both are still there when you come back in the same browser.</p>
+              </div>
+            </div>
+            <ul class="mt-7 space-y-3 text-sm">
+              <li class="flex items-center gap-3"><img src="./assets/the-lighthouse-puzzle.svg" alt="" width="800" height="450" loading="lazy" class="aspect-video h-11 w-auto rounded-md object-cover"><span class="font-medium">The Lighthouse Puzzle</span><span class="ml-auto whitespace-nowrap tabular-nums">Rp 59.400</span></li>
+              <li class="flex items-center gap-3"><img src="./assets/galaxy-go-karts.svg" alt="" width="800" height="450" loading="lazy" class="aspect-video h-11 w-auto rounded-md object-cover"><span class="font-medium">Galaxy Go-Karts</span><span class="ml-auto whitespace-nowrap tabular-nums">Rp 74.500</span></li>
+            </ul>
+          </article>
+
+          <article class="panel flex flex-col justify-between gap-7 p-5 sm:p-8 lg:col-span-7">
+            <div class="flex gap-4">
+              <svg class="mt-0.5 size-7 shrink-0 text-cyan-700 dark:text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+              <div>
+                <h3 class="text-xl font-bold dark:text-white">Modern admin back office</h3>
+                <p class="body-text mt-2 max-w-prose">Titles, prices and discounts are managed in a Laravel dashboard. The store reads the same records through a JSON API.</p>
+              </div>
+            </div>
+            <ol class="grid gap-2 text-sm font-medium sm:grid-cols-3">
+              <li class="rounded-lg bg-slate-100 p-3 dark:bg-raised"><span class="block font-display text-base font-bold dark:text-white">Laravel</span>Staff edit a game</li>
+              <li class="rounded-lg bg-slate-100 p-3 dark:bg-raised"><span class="block font-display text-base font-bold dark:text-white">JSON API</span>The record is served</li>
+              <li class="rounded-lg bg-slate-100 p-3 dark:bg-raised"><span class="block font-display text-base font-bold dark:text-white">React store</span>Families see the price</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Reviews -->
+    <section id="reviews" class="py-16 lg:py-20">
+      <div class="wrap">
+        <h2 class="section-title">What it should feel like to shop here</h2>
+        <p class="body-text mt-3">These are sample reviews, written for this demo. GameVerse has no real customers.</p>
+
+        <div class="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <figure class="flex flex-col justify-between gap-8 lg:col-span-7">
+            <blockquote class="font-display text-2xl leading-snug font-semibold text-balance sm:text-3xl lg:text-4xl lg:leading-tight dark:text-white">“I look at the age number first, then the price. Both are on the card, so picking a game for my six-year-old takes a minute, not an evening.”</blockquote>
+            <figcaption class="flex items-center gap-4">
+              <span class="grid size-12 shrink-0 place-items-center rounded-full bg-primary font-display font-bold text-canvas" aria-hidden="true">RW</span>
+              <span><span class="block font-semibold">Ratna Wulandari</span><span class="body-text text-sm">Mother of two, Bandung</span></span>
+            </figcaption>
+          </figure>
+
+          <div class="divide-y divide-slate-300 lg:col-span-5 dark:divide-raised">
+            <figure class="pb-8">
+              <blockquote class="leading-relaxed">“My sister and I play Galaxy Go-Karts in split-screen. She wins on the low-gravity jumps. I blame the moon.”</blockquote>
+              <figcaption class="mt-5 flex items-center gap-3">
+                <span class="grid size-10 shrink-0 place-items-center rounded-full bg-amber-400 font-display text-sm font-bold text-canvas" aria-hidden="true">BP</span>
+                <span class="text-sm"><span class="block font-semibold">Bagas Pratama</span><span class="body-text">Older brother, Semarang</span></span>
+              </figcaption>
+            </figure>
+            <figure class="pt-8">
+              <blockquote class="leading-relaxed">“Pocket Planet Explorer was free, so we tried it on a rainy Sunday. Now I get questions about Neptune at breakfast.”</blockquote>
+              <figcaption class="mt-5 flex items-center gap-3">
+                <span class="grid size-10 shrink-0 place-items-center rounded-full bg-cyan-300 font-display text-sm font-bold text-canvas" aria-hidden="true">HW</span>
+                <span class="text-sm"><span class="block font-semibold">Hannah Weber</span><span class="body-text">Aunt of three, Hamburg</span></span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section id="faq" class="border-t border-slate-200 bg-white py-16 lg:py-20 dark:border-raised dark:bg-surface">
+      <div class="wrap grid gap-8 lg:grid-cols-12 lg:gap-14">
+        <div class="lg:col-span-4">
+          <h2 class="section-title">Questions parents ask first</h2>
+          <p class="body-text mt-3">Something missing? The code for the whole project is on <a href="https://github.com/iori-28/Gerse-Tailwind" class="font-medium text-cyan-700 underline underline-offset-4 dark:text-cyan-400">GitHub</a>.</p>
+        </div>
+        <div class="divide-y divide-slate-200 border-y border-slate-200 lg:col-span-8 dark:divide-slate-700 dark:border-slate-700">
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold hover:text-cyan-700 dark:hover:text-cyan-300">What ages are the games for?
+              <svg class="size-5 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="body-text max-w-prose pb-6">Each game is rated 3+, 7+ or 12+. Eight games suit children from age 3, ten start at 7, and two are for 12 and up. The rating is on the card, next to the genre.</p>
+          </details>
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold hover:text-cyan-700 dark:hover:text-cyan-300">Are the prices final?
+              <svg class="size-5 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="body-text max-w-prose pb-6">Yes. Prices are in Indonesian rupiah, and a promotion always shows the original price beside the new one. Four of the 20 games are free.</p>
+          </details>
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold hover:text-cyan-700 dark:hover:text-cyan-300">Do I need an account?
+              <svg class="size-5 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="body-text max-w-prose pb-6">No. Your library and bag are kept in your own browser, so they stay on that device and are not shared with anyone.</p>
+          </details>
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold hover:text-cyan-700 dark:hover:text-cyan-300">How do I pay?
+              <svg class="size-5 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="body-text max-w-prose pb-6">You don’t. Checkout in the store is a simulation that moves the game to your library. It never asks for a card or a bank account.</p>
+          </details>
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold hover:text-cyan-700 dark:hover:text-cyan-300">Is GameVerse a real store?
+              <svg class="size-5 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="body-text max-w-prose pb-6">No. It is a demo product made of three parts: this landing page in Tailwind CSS, a storefront in React and an admin dashboard in Laravel. The games are fictional.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Newsletter -->
+    <section aria-labelledby="newsletter-title" class="bg-primary text-canvas">
+      <div class="wrap grid gap-8 py-14 lg:grid-cols-2 lg:items-center lg:gap-14 lg:py-20">
+        <div>
+          <h2 id="newsletter-title" class="text-3xl leading-tight font-bold tracking-tight sm:text-4xl">Hear about the next price drop</h2>
+          <p class="mt-3 max-w-prose font-medium">One short email when a game goes on promotion. This form is a demo: it checks the address and stores nothing.</p>
+        </div>
+        <!-- No name attribute on the input, so the address can never end up in a URL. -->
+        <form id="newsletter-form" novalidate>
+          <label for="email" class="font-semibold">Email address</label>
+          <div class="mt-2 flex flex-col gap-3 sm:flex-row">
+            <input id="email" type="email" required autocomplete="email" placeholder="nama@example.com" aria-describedby="email-message" class="min-h-12 grow rounded-lg border-2 border-canvas bg-white px-4 text-ink placeholder:text-slate-500 focus:outline-3 focus:outline-offset-3 focus:outline-canvas aria-invalid:border-red-700">
+            <button type="submit" class="btn min-h-12 cursor-pointer bg-canvas text-white hover:bg-raised focus-visible:outline-canvas">Notify me</button>
+          </div>
+          <p id="email-message" role="status" class="mt-3 min-h-6 font-semibold"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Footer -->
+  <footer class="bg-white dark:bg-canvas">
+    <div class="wrap grid gap-10 py-14 sm:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+      <div class="sm:col-span-3 lg:col-span-1">
+        <p class="flex items-center gap-2.5 font-display text-xl font-bold dark:text-white"><img src="./favicon.svg" alt="" width="32" height="32" loading="lazy">GameVerse</p>
+        <p class="body-text mt-4 max-w-sm text-sm">A family-friendly game store, built as a demo. The games are fictional, and no real payment is ever taken.</p>
+      </div>
+      <nav aria-labelledby="footer-store" class="text-sm">
+        <h2 id="footer-store" class="text-base font-bold dark:text-white">Store</h2>
+        <ul class="mt-2">
+          <li><a href="https://github.com/iori-28/Gerse-React" data-store-path="/" class="footer-link">Home</a></li>
+          <li><a href="https://github.com/iori-28/Gerse-React" data-store-path="/categories" class="footer-link">Categories</a></li>
+          <li><a href="https://github.com/iori-28/Gerse-React" data-store-path="/library" class="footer-link">My library</a></li>
+          <li><a href="https://github.com/iori-28/Gerse-React" data-store-path="/bag" class="footer-link">My bag</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-page" class="text-sm">
+        <h2 id="footer-page" class="text-base font-bold dark:text-white">On this page</h2>
+        <ul class="mt-2">
+          <li><a href="#games" class="footer-link">Games</a></li>
+          <li><a href="#features" class="footer-link">Features</a></li>
+          <li><a href="#reviews" class="footer-link">Reviews</a></li>
+          <li><a href="#faq" class="footer-link">FAQ</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-code" class="text-sm">
+        <h2 id="footer-code" class="text-base font-bold dark:text-white">Code on GitHub</h2>
+        <ul class="mt-2">
+          <li><a href="https://github.com/iori-28/Gerse-Tailwind" class="footer-link">Landing page</a></li>
+          <li><a href="https://github.com/iori-28/Gerse-React" class="footer-link">React store</a></li>
+          <li><a href="https://github.com/iori-28/Gerse-Laravel" class="footer-link">Laravel API</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="border-t border-slate-200 dark:border-raised">
+      <p class="wrap body-text py-6 text-sm">© 2026 GameVerse. Designed and built by Rio Rasyha Syadzily.</p>
+    </div>
+  </footer>
 </body>
 
 </html>

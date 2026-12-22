@@ -1,1 +1,131 @@
 @import "tailwindcss";
+
+/* Dark mode follows the .dark class on <html>, not only the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-canvas: #0d1d2d;
+  --color-surface: #132638;
+  --color-raised: #1b3247;
+  --color-primary: #06b6d4;
+  --color-primary-hover: #0891b2;
+  --color-promo: #ea580c;
+  --color-ink: #0f172a;
+  --font-display: "Oxanium", "Poppins", sans-serif;
+  --font-sans: "Poppins", system-ui, sans-serif;
+
+  /* The one page-load moment: boxes are set down on the hero shelf. */
+  --animate-shelve: shelve 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  @keyframes shelve {
+    from {
+      opacity: 0;
+      translate: 0 -2rem;
+    }
+  }
+}
+
+@layer base {
+  html {
+    /* Keeps anchor targets clear of the sticky header. */
+    scroll-padding-top: 4rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-cyan-700 dark:outline-primary;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-title {
+    @apply text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl dark:text-white;
+  }
+
+  .body-text {
+    @apply text-slate-600 dark:text-slate-300;
+  }
+
+  /* v4 cannot @apply a component class, so shared bases are grouped selectors. */
+  .btn,
+  .btn-primary,
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2.5 font-semibold transition-colors sm:px-5;
+  }
+
+  /* Dark text on cyan: white would only reach 2.4:1. */
+  .btn-primary {
+    @apply bg-primary text-canvas hover:bg-cyan-400 active:bg-primary-hover;
+  }
+
+  .btn-ghost {
+    @apply border border-slate-400 text-ink hover:border-ink hover:bg-white dark:border-slate-500 dark:text-white dark:hover:border-slate-300 dark:hover:bg-raised;
+  }
+
+  .nav-link {
+    @apply block rounded-md px-3 py-3 font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-ink md:py-2 dark:text-slate-200 dark:hover:bg-raised dark:hover:text-white;
+  }
+
+  .footer-link {
+    @apply inline-block py-1.5 text-slate-600 underline-offset-4 hover:text-ink hover:underline dark:text-slate-300 dark:hover:text-white;
+  }
+
+  .panel,
+  .game-card {
+    @apply rounded-xl border border-slate-200 bg-white dark:border-raised dark:bg-surface;
+  }
+
+  .pill {
+    @apply rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 dark:bg-raised dark:text-slate-200;
+  }
+
+  .badge-promo {
+    @apply rounded-md bg-promo px-2 py-0.5 text-sm font-bold text-canvas;
+  }
+
+  .game-card {
+    @apply relative flex flex-col overflow-hidden shadow-sm transition duration-200 hover:border-cyan-600 hover:shadow-lg motion-safe:hover:-translate-y-1 dark:hover:border-primary;
+  }
+
+  /* Five stars cut from one gradient, so 4.6 really fills 4.6 stars. */
+  .stars {
+    --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z'/%3E%3C/svg%3E");
+    @apply inline-block h-4 w-20 bg-slate-300 dark:bg-slate-600;
+    background-image: linear-gradient(90deg, var(--color-amber-500) calc(var(--rating) * 20%), transparent 0);
+    mask: var(--star) 0 0 / 1rem 1rem repeat-x;
+  }
+
+  /* Hero: a shop wall with a shelf. */
+  .pegboard {
+    background-image: radial-gradient(var(--peg) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+  }
+
+  .game-box {
+    @apply relative flex flex-col overflow-hidden rounded-t-md border-l-8 shadow-xl transition-transform duration-200 motion-safe:hover:-translate-y-3;
+  }
+
+  .box-age {
+    @apply absolute top-1.5 right-1.5 grid size-7 place-items-center rounded-full bg-white font-display text-xs font-bold text-ink sm:top-2 sm:right-2 sm:size-9 sm:text-sm;
+  }
+
+  .box-title {
+    @apply px-2 py-2 font-display text-xs leading-tight font-bold text-canvas sm:text-sm;
+  }
+
+  .shelf-label {
+    @apply absolute top-full left-1/2 mt-2.5 flex -translate-x-1/2 items-center gap-1.5 rounded-xs bg-white px-2 py-1 text-sm font-semibold whitespace-nowrap text-ink shadow-sm;
+  }
+}
